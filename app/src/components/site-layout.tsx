@@ -64,6 +64,10 @@ export function SiteLayout({
 
   return (
     <html lang={locale} className={`${inter.variable} ${jetbrains.variable}`}>
+      <head>
+        {/* Register the navigation opt-in before the browser reveals the new document. */}
+        <style>{"@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }"}</style>
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <a
           href="#main"

@@ -1,10 +1,6 @@
 @import "tailwindcss" source("..");
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   :root {
     view-transition-name: none;
   }
