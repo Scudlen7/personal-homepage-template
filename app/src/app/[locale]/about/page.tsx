@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail, AtSign, Link2, Globe, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { getContent } from "@/data/content";
 import { localizedPath } from "@/lib/locale";
 import { getPageLocale, pageAlternates, pageOpenGraph, type LocalePageParams } from "@/lib/locale-page";
@@ -82,9 +82,7 @@ export default async function AboutPage({ params }: Props) {
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li key={item}>
-                    <span className="lift inline-block rounded-full bg-muted px-3 py-1.5 text-[0.8125rem] motion-safe:hover:-translate-y-0.5 hover:bg-secondary hover:text-primary">
-                      {item}
-                    </span>
+                    <span className="topic-tag inline-block">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -113,7 +111,7 @@ export default async function AboutPage({ params }: Props) {
 
       {/* Social */}
       <section className="mt-16 md:mt-24" aria-labelledby="elsewhere">
-        <div className="rounded-[12px] bg-secondary/70 px-6 py-10 md:px-12 md:py-14">
+        <GlassCard className="px-6 py-10 md:px-12 md:py-14">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-[36ch]">
               <p className="label-mono">{messages.contact}</p>
@@ -124,12 +122,9 @@ export default async function AboutPage({ params }: Props) {
                 {site.about.contactNote}
               </p>
             </div>
-            <Button asChild size="lg">
-              <a href={`mailto:${site.email}`}>
-                {site.email}
-                <ArrowUpRight aria-hidden />
-              </a>
-            </Button>
+            <GlassButton asChild size="lg" material="tinted" className="max-w-full self-start bg-primary text-primary-foreground md:self-end" icon={<ArrowUpRight aria-hidden />} iconPosition="end">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </GlassButton>
           </div>
 
           <ul className="mt-10 grid gap-3 empty:hidden sm:grid-cols-2 lg:grid-cols-4">
@@ -137,36 +132,23 @@ export default async function AboutPage({ params }: Props) {
               const Icon = icons[s.icon] ?? Mail;
               return (
                 <li key={s.label}>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <a
-                        href={s.href}
-                        className="lift group flex items-center justify-between gap-3 rounded-[12px] bg-background px-4 py-3 text-base motion-safe:hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-28px_rgba(26,26,26,0.35)]"
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <Icon aria-hidden className="size-4 text-primary" />
-                          {s.label}
-                        </span>
-                        <ArrowUpRight
-                          aria-hidden
-                          className="size-3.5 text-muted-foreground transition-transform duration-[240ms] ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-                        />
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent sideOffset={8}>{s.value}</TooltipContent>
-                  </Tooltip>
+                  <GlassButton asChild size="lg" className="w-full justify-start" icon={<Icon aria-hidden />}>
+                    <a href={s.href} title={s.value}>
+                      <span className="text-left">
+                        <span className="block leading-tight">{s.label}</span>
+                        <span className="block truncate text-xs leading-tight text-muted-foreground">{s.value}</span>
+                      </span>
+                    </a>
+                  </GlassButton>
                 </li>
               );
             })}
           </ul>
 
-          <Button asChild variant="ghost" size="sm" className="mt-8">
-            <Link href={localizedPath(locale, "/projects")}>
-              {messages.seeProjects}
-              <ArrowRight aria-hidden />
-            </Link>
-          </Button>
-        </div>
+          <GlassButton asChild className="mt-8" icon={<ArrowRight aria-hidden />} iconPosition="end">
+            <Link href={localizedPath(locale, "/projects")}>{messages.seeProjects}</Link>
+          </GlassButton>
+        </GlassCard>
       </section>
     </div>
   );

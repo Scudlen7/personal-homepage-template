@@ -1,5 +1,4 @@
 @import "tailwindcss" source("..");
-@import "tw-animate-css";
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -30,25 +29,25 @@
 }
 
 :root {
-  --background: #fafaf8;
-  --foreground: #1a1a1a;
-  --card: #fafaf8;
-  --card-foreground: #1a1a1a;
+  --background: #f5f7fd;
+  --foreground: #17243f;
+  --card: #ffffff;
+  --card-foreground: #17243f;
   --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #2d5a4b;
-  --primary-foreground: #fafaf8;
-  --secondary: #f0efe9;
-  --secondary-foreground: #1a1a1a;
-  --muted: #f0efe9;
-  --muted-foreground: #525851;
-  --accent: #2d5a4b;
-  --accent-foreground: #fafaf8;
-  --destructive: #b4472f;
-  --border: #e3e2db;
-  --input: #e3e2db;
-  --ring: #2d5a4b;
-  --radius: 0.75rem;
+  --popover-foreground: #17243f;
+  --primary: #3445a5;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edfb;
+  --secondary-foreground: #263758;
+  --muted: #e8edf8;
+  --muted-foreground: #4a576f;
+  --accent: #e4e9ff;
+  --accent-foreground: #232e7f;
+  --destructive: #a53242;
+  --border: #cbd5e9;
+  --input: #cbd5e9;
+  --ring: #3445a5;
+  --radius: 1rem;
 }
 
 @theme inline {
@@ -79,7 +78,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --text-display: clamp(2.25rem, 6vw, 4.75rem);
+  --text-display: clamp(2.5rem, 6vw, 5.25rem);
   --text-display--line-height: 1.08;
   --text-display--letter-spacing: -0.035em;
   --text-headline: clamp(1.875rem, 3.4vw, 2.75rem);
@@ -96,7 +95,6 @@
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -108,6 +106,11 @@
   }
   body {
     background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 65rem 42rem at 93% 3rem, #d9dcff 0%, transparent 72%),
+      radial-gradient(ellipse 70rem 50rem at 0% 18rem, #cfeafd 0%, transparent 72%),
+      radial-gradient(ellipse 58rem 28rem at 80% 52rem, #e6e9ff 0%, transparent 80%);
+    background-repeat: no-repeat;
     color: var(--foreground);
     font-family: var(--font-sans);
     overflow-wrap: anywhere;
@@ -156,63 +159,12 @@
 
 @utility topic-tag {
   border-radius: 9999px;
-  background: var(--muted);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--secondary) 75%, transparent);
   color: var(--muted-foreground);
   padding: 0.25rem 0.75rem;
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
-}
-
-/* Hover affordances: 200-300ms, ease-out, shadow only on hover */
-@utility lift {
-  transition:
-    transform 240ms cubic-bezier(0, 0, 0.2, 1),
-    translate 240ms cubic-bezier(0, 0, 0.2, 1),
-    box-shadow 240ms cubic-bezier(0, 0, 0.2, 1),
-    background-color 240ms cubic-bezier(0, 0, 0.2, 1),
-    color 240ms cubic-bezier(0, 0, 0.2, 1),
-    border-color 240ms cubic-bezier(0, 0, 0.2, 1);
-}
-
-/* Hero entrance: title lines rise from behind a mask, 0.12s apart, with the
-   [0.22, 1, 0.36, 1] curve. CSS only, so the hero costs no JavaScript. */
-@keyframes hero-line-rise {
-  from {
-    transform: translateY(110%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-fade-up {
-  from {
-    transform: translateY(14px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.hero-line {
-  animation: hero-line-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-
-.hero-fade {
-  animation: hero-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-line,
-  .hero-fade {
-    animation: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-  }
 }
 
 /* Prose for article bodies */
@@ -247,7 +199,6 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  transition: opacity 240ms cubic-bezier(0, 0, 0.2, 1);
 }
 .article-body a:hover {
   opacity: 0.7;
@@ -270,22 +221,19 @@
   font-family: var(--font-mono);
   font-size: 0.9375rem;
   line-height: 1.7;
-  background: #f2f1ec;
+  background: var(--muted);
   border-radius: var(--radius);
   padding: 1.25rem 1.25rem;
   overflow-x: auto;
-  color: #2a2a28;
+  color: var(--foreground);
 }
-.tok-keyword { color: #2d5a4b; font-weight: 600; }
+.tok-keyword { color: var(--primary); font-weight: 600; }
 .tok-string { color: #8a5a2b; }
 .tok-comment { color: #66665e; font-style: italic; }
 .tok-number { color: #a14a63; }
-.tok-fn { color: #1a1a1a; }
+.tok-fn { color: var(--foreground); }
 
 @media (prefers-reduced-motion: reduce) {
-  .lift {
-    transition-duration: 0ms;
-  }
   *,
   *::before,
   *::after {

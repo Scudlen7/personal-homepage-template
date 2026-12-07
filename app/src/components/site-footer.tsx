@@ -8,7 +8,7 @@ export function SiteFooter({ site, messages, nav }: {
   nav: { label: string; href: string }[];
 }) {
   return (
-    <footer className="mt-24 border-t border-border/70 md:mt-32">
+    <footer className="mt-24 border-t border-border/70 bg-secondary/45 md:mt-32">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div className="space-y-3">
           <p className="text-lg tracking-[-0.01em]">{site.name}</p>
@@ -25,7 +25,7 @@ export function SiteFooter({ site, messages, nav }: {
                 <Link
                   href={item.href}
                   prefetch={false}
-                  className="transition-colors duration-[220ms] ease-out hover:text-primary"
+                  className="hover:text-primary hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -41,7 +41,7 @@ export function SiteFooter({ site, messages, nav }: {
               <li key={s.label}>
                 <a
                   href={s.href}
-                  className="group inline-flex items-center gap-1.5 transition-colors duration-[220ms] ease-out hover:text-primary"
+                  className="hover:text-primary hover:underline"
                 >
                   {s.label}
                 </a>

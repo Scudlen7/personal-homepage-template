@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ArticleBlocks, getArticleHeadings, TableOfContents } from "@/components/article";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { getContent } from "@/data/content";
 import { getAdjacentPosts, posts as sourcePosts } from "@/data/site";
 import { localizedPath } from "@/lib/locale";
@@ -61,16 +63,9 @@ export default async function PostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <article className="container-page pt-28 md:pt-36">
-        <Link
-          href={localizedPath(locale, "/blog")}
-          className="group inline-flex items-center gap-2 rounded-sm label-mono min-h-11 transition-colors duration-[240ms] ease-out hover:text-primary"
-        >
-          <ArrowLeft
-            aria-hidden
-            className="size-3.5 transition-transform duration-[240ms] ease-out motion-safe:group-hover:-translate-x-1"
-          />
-          {messages.writing}
-        </Link>
+        <GlassButton asChild icon={<ArrowLeft aria-hidden />} iconPosition="start">
+          <Link href={localizedPath(locale, "/blog")}>{messages.writing}</Link>
+        </GlassButton>
 
         <header className="mt-8 max-w-[46rem] md:mt-12">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -107,38 +102,38 @@ export default async function PostPage({ params }: Props) {
 
         <nav
           aria-label={messages.morePosts}
-          className="mt-16 grid gap-px overflow-hidden rounded-[12px] border border-border/70 sm:grid-cols-2 md:mt-24"
+          className="mt-16 grid gap-3 sm:grid-cols-2 md:mt-24"
         >
-          <div className="group min-h-[7.5rem] p-6">
-            {previous ? (
-              <Link href={localizedPath(locale, `/blog/${previous.slug}`)} className="block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          {previous ? (
+            <Link href={localizedPath(locale, `/blog/${previous.slug}`)} className="group block rounded-3xl focus-visible:rounded-3xl">
+              <GlassCard className="h-full p-6">
                 <span className="label-mono flex items-center gap-1.5">
-                  <ArrowLeft aria-hidden className="size-3 transition-transform duration-[240ms] ease-out motion-safe:group-hover:-translate-x-1" />
+                  <ArrowLeft aria-hidden className="size-3 text-primary" />
                   {messages.previous}
                 </span>
-                <p className="mt-3 text-lg leading-snug font-medium transition-colors duration-[240ms] ease-out group-hover:text-primary">
+                <p className="mt-3 text-lg leading-snug font-medium group-hover:text-primary">
                   {previous.title}
                 </p>
-              </Link>
-            ) : (
-              <p className="label-mono">{messages.startArchive}</p>
-            )}
-          </div>
-          <div className="group min-h-[7.5rem] p-6 sm:border-l sm:border-border/70 sm:text-right">
-            {next ? (
-              <Link href={localizedPath(locale, `/blog/${next.slug}`)} className="block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              </GlassCard>
+            </Link>
+          ) : (
+            <p className="label-mono self-center p-6">{messages.startArchive}</p>
+          )}
+          {next ? (
+            <Link href={localizedPath(locale, `/blog/${next.slug}`)} className="group block rounded-3xl focus-visible:rounded-3xl sm:text-right">
+              <GlassCard className="h-full p-6">
                 <span className="label-mono flex items-center gap-1.5 sm:justify-end">
                   {messages.next}
-                  <ArrowRight aria-hidden className="size-3 transition-transform duration-[240ms] ease-out motion-safe:group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden className="size-3 text-primary" />
                 </span>
-                <p className="mt-3 text-lg leading-snug font-medium transition-colors duration-[240ms] ease-out group-hover:text-primary">
+                <p className="mt-3 text-lg leading-snug font-medium group-hover:text-primary">
                   {next.title}
                 </p>
-              </Link>
-            ) : (
-              <p className="label-mono sm:text-right">{messages.endArchive}</p>
-            )}
-          </div>
+              </GlassCard>
+            </Link>
+          ) : (
+            <p className="label-mono self-center p-6 sm:text-right">{messages.endArchive}</p>
+          )}
         </nav>
       </article>
     </>

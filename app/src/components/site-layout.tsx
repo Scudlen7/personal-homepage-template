@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getContent } from "@/data/content";
@@ -72,29 +71,27 @@ export function SiteLayout({
         >
           {messages.skipContent}
         </a>
-        <TooltipProvider delayDuration={200}>
-          <SiteHeader
-            name={site.name}
-            alternateName={site.nameZh}
-            locale={locale}
-            nav={nav}
-            isNotFound={isNotFound}
-            labels={{
-              home: messages.home,
-              mainNav: messages.mainNav,
-              mobileNav: messages.mobileNav,
-              contact: messages.contact,
-              openMenu: messages.openMenu,
-              closeMenu: messages.closeMenu,
-              siteMenu: messages.siteMenu,
-              language: messages.language,
-            }}
-          />
-          <main id="main" tabIndex={-1} className="flex-1">
-            {children}
-          </main>
-          <SiteFooter site={site} messages={messages} nav={nav} />
-        </TooltipProvider>
+        <SiteHeader
+          name={site.name}
+          alternateName={site.nameZh}
+          locale={locale}
+          nav={nav}
+          isNotFound={isNotFound}
+          labels={{
+            home: messages.home,
+            mainNav: messages.mainNav,
+            mobileNav: messages.mobileNav,
+            contact: messages.contact,
+            openMenu: messages.openMenu,
+            closeMenu: messages.closeMenu,
+            siteMenu: messages.siteMenu,
+            language: messages.language,
+          }}
+        />
+        <main id="main" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
+        <SiteFooter site={site} messages={messages} nav={nav} />
       </body>
     </html>
   );

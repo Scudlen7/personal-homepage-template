@@ -30,8 +30,8 @@ export default async function BlogPage({ params }: Props) {
         </p>
       </header>
 
-      <section aria-label={messages.allPosts} className="mt-10 border-t border-border/70 md:mt-14">
-        {posts.length > 0 ? <ul>
+      <section aria-label={messages.allPosts} className="mt-10 md:mt-14">
+        {posts.length > 0 ? <ul className="space-y-3">
           {posts.map((post) => (
             <PostRow key={post.slug} post={post} locale={locale} />
           ))}

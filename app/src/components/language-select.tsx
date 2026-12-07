@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { defaultLocale, isLocale, languageNames, locales, localizedPath, type Locale } from "@/lib/locale";
 
 const preferenceKey = "site-language";
+const options = locales.map((language) => ({
+  value: language,
+  label: <span lang={language}>{languageNames[language]}</span>,
+}));
 
 export function LanguageSelect({
   locale, label, isNotFound,
@@ -23,13 +28,13 @@ export function LanguageSelect({
   }, [isNotFound, locale]);
 
   return (
-    <select
-      aria-label={label}
+    <GlassSelect
+      label={<span className="sr-only">{label}</span>}
+      options={options}
       value={locale}
-      className="h-11 rounded-lg border border-border bg-background px-2 text-base text-foreground transition-colors duration-[240ms] ease-out hover:border-primary/40"
-      onChange={(event) => {
-        const language = event.currentTarget.value;
-        if (!isLocale(language) || language === locale) return;
+      className="w-32! shrink-0 gap-0! [&>button]:gap-2 [&>button]:px-3!"
+      onValueChange={(language) => {
+        if (!language || !isLocale(language) || language === locale) return;
         try {
           localStorage.setItem(preferenceKey, language);
         } catch {
@@ -39,10 +44,6 @@ export function LanguageSelect({
         const suffix = isNotFound ? "" : window.location.search + window.location.hash;
         window.location.assign(localizedPath(language, path) + suffix);
       }}
-    >
-      {locales.map((language) => (
-        <option key={language} value={language} lang={language}>{languageNames[language]}</option>
-      ))}
-    </select>
+    />
   );
 }

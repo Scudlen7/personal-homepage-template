@@ -111,7 +111,7 @@ app/
 ├── src/
 │   ├── app/                     # 简体中文及带语言前缀的 App Router 页面
 │   ├── components/              # 布局、卡片、导航、目录及动画
-│   │   └── ui/                   # shadcn/ui Button、Card、Dialog、Tooltip
+│   │   └── liquid-glass/         # Liquid Glass UI 组件、渲染器和 MIT 许可
 │   ├── data/                    # 共享站点数据、三种语言的界面和正文
 │   └── fonts/                   # Inter、JetBrains Mono 的 WOFF2 和 OFL 许可
 └── out/                         # 构建生成的静态文件
@@ -121,10 +121,10 @@ Next.js 16 App Router 配合 TypeScript，Tailwind CSS v4 通过 `@tailwindcss/t
 
 ### 动效和键盘交互
 
-- 首页标题的行间入场间隔为 120 ms，曲线为 `cubic-bezier(0.22, 1, 0.36, 1)`。项目封面和文章箭头的 hover 过渡使用 CSS，时长 240 ms。
-- 导航滚动超过 80 px 后增加模糊背景。移动菜单在 1024 px 以下使用全屏 Dialog，支持 Tab 循环、Escape 关闭和焦点复位。
+- 按钮、卡片、移动导航弹窗和语言选择使用 [Liquid Glass UI](https://liquidglass.onemorethink.dev/)。组件源码和固定上游版本见 [`app/src/components/liquid-glass/`](app/src/components/liquid-glass/README.md)。浏览器支持 WebGL2 时，组件使用共享的渲染器实现折射，交互弹簧和菜单展开动效由组件处理。
+- 在 1024 px 以下，移动菜单通过 GlassDialog 打开，支持键盘导航、Escape 关闭和焦点复位。语言选择使用 GlassSelect，切换时保留当前页面的查询参数和锚点。
 - 项目卡片通过普通链接触发同源跨文档导航。浏览器用相同的 `view-transition-name` 将列表封面与详情封面配对。不支持跨文档 View Transition 的浏览器会直接打开详情页。
-- 开启系统的「减少动态效果」时，页面关闭标题位移、悬停位移和封面过渡。
+- 浏览器不可用 WebGL2 时，玻璃组件显示 CSS 样式。开启系统的「减少动态效果」时，组件停用弹簧动效，页面停用平滑滚动和封面过渡。
 
 ## 部署
 

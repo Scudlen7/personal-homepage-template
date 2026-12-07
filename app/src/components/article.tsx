@@ -97,7 +97,7 @@ export function TableOfContents({ headings, label }: { headings: Heading[]; labe
           <li key={id}>
             <a
               href={`#${id}`}
-              className="block py-1 text-base leading-snug text-muted-foreground transition-colors duration-[240ms] ease-out hover:text-primary"
+              className="block py-1 text-base leading-snug text-muted-foreground hover:text-primary"
             >
               {text}
             </a>

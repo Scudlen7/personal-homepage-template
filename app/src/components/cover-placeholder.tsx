@@ -16,13 +16,13 @@ type Props = {
 export function CoverPlaceholder({ from, to, angle = 135, className, transitionName, image, texture = true, children }: Props) {
   return (
     <div
-      className={cn("relative overflow-hidden rounded-[12px]", className)}
+      className={cn("relative overflow-hidden rounded-3xl", className)}
       data-project-cover={transitionName}
       style={transitionName ? { viewTransitionName: transitionName } : undefined}
       aria-hidden={image || children ? undefined : true}
     >
       <div
-        className="absolute inset-0 transition-transform duration-[240ms] ease-out motion-safe:group-hover:scale-[1.035]"
+        className="absolute inset-0"
         style={{ backgroundImage: `linear-gradient(${angle}deg, ${from} 0%, ${to} 100%)` }}
         aria-hidden={image ? undefined : true}
       >

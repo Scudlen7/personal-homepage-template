@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { ProjectCard } from "@/components/project-card";
 import { PostRow } from "@/components/post-row";
 import { getContent } from "@/data/content";
@@ -16,68 +17,47 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="container-page pt-28 pb-10 md:pt-36 md:pb-14 lg:pt-40">
-        <p className="hero-fade label-mono flex items-center gap-2" style={{ ["--d" as string]: "0ms" }}>
-          <span className="inline-block size-1.5 rounded-full bg-primary" aria-hidden />
-          {site.name} · {site.role}
-        </p>
+      <section className="container-page pt-32 pb-14 text-center md:pt-40 md:pb-20 lg:pt-44">
+        <p className="label-mono">{site.name} · {site.role}</p>
 
-        <h1 className="mt-6 text-display font-medium tracking-[-0.035em] text-balance">
-          {site.headline.map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-[0.06em]">
-              <span
-                className="hero-line block"
-                style={{ ["--d" as string]: `${i * 120}ms` }}
-              >
-                {line}
-              </span>
-            </span>
+        <h1 className="mx-auto mt-6 max-w-5xl text-display font-semibold text-balance">
+          {site.headline.map((line) => (
+            <span key={line} className="block">{line}</span>
           ))}
         </h1>
 
-        <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-[1.15fr_1fr] md:items-end">
-          <p
-            className="hero-fade max-w-[48ch] text-lg leading-relaxed text-muted-foreground md:text-xl"
-            style={{ ["--d" as string]: "300ms" }}
-          >
-            {site.intro}
-          </p>
+        <p className="mx-auto mt-6 max-w-[54ch] text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
+          {site.intro}
+        </p>
 
+        {(featuredProjects.length > 0 || recentPosts.length > 0) && (
           <div
-            className="hero-fade flex flex-wrap items-center gap-3 md:justify-end"
-            style={{ ["--d" as string]: "380ms" }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             {featuredProjects.length > 0 && (
-              <Button asChild size="lg">
-                <a href="#selected-work">
-                  {messages.viewSelectedWork}
-                  <ArrowDown aria-hidden />
-                </a>
-              </Button>
+              <GlassButton asChild size="lg" material="tinted" className="bg-primary text-primary-foreground" icon={<ArrowDown aria-hidden />} iconPosition="end">
+                <a href="#selected-work">{messages.viewSelectedWork}</a>
+              </GlassButton>
             )}
             {recentPosts.length > 0 && (
-              <Button asChild variant="ghost" size="lg">
-                <a href="#recent-writing">
-                  {messages.readWriting}
-                  <ArrowDown aria-hidden />
-                </a>
-              </Button>
+              <GlassButton asChild size="lg" icon={<ArrowDown aria-hidden />} iconPosition="end">
+                <a href="#recent-writing">{messages.readWriting}</a>
+              </GlassButton>
             )}
           </div>
-        </div>
+        )}
 
         {site.heroStats.length > 0 && (
-          <dl
-            className="hero-fade mt-10 grid grid-cols-3 gap-4 border-t border-border/70 pt-6 md:mt-14 md:max-w-2xl"
-            style={{ ["--d" as string]: "460ms" }}
-          >
-            {site.heroStats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="label-mono">{stat.label}</dt>
-                <dd className="mt-1.5 text-lg tracking-[-0.01em] md:text-xl">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <GlassCard className="mx-auto mt-9 max-w-2xl p-5 md:mt-11 md:p-6">
+            <dl className="grid grid-cols-3 gap-3">
+              {site.heroStats.map((stat) => (
+                <div key={stat.label} className="flex flex-col justify-between gap-1.5">
+                  <dt className="label-mono">{stat.label}</dt>
+                  <dd className="text-lg font-medium md:text-xl">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </GlassCard>
         )}
       </section>
 
@@ -92,12 +72,9 @@ export function HomeView({ locale }: { locale: Locale }) {
             <h2 id="selected-work-heading" className="mt-3 text-headline font-medium">
               {site.work.featuredTitle}
             </h2>
-            <Button asChild variant="ghost" size="sm">
-              <Link href={projectsPath} prefetch={false}>
-                {messages.allProjects}
-                <ArrowRight aria-hidden />
-              </Link>
-            </Button>
+            <GlassButton asChild icon={<ArrowRight aria-hidden />} iconPosition="end">
+              <Link href={projectsPath} prefetch={false}>{messages.allProjects}</Link>
+            </GlassButton>
           </header>
 
           <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 md:mt-14">
@@ -122,16 +99,13 @@ export function HomeView({ locale }: { locale: Locale }) {
                 {site.writing.title}
               </h2>
             </div>
-            <Button asChild variant="ghost" size="sm">
-              <Link href={blogPath} prefetch={false}>
-                {messages.allPosts}
-                <ArrowRight aria-hidden />
-              </Link>
-            </Button>
+            <GlassButton asChild icon={<ArrowRight aria-hidden />} iconPosition="end">
+              <Link href={blogPath} prefetch={false}>{messages.allPosts}</Link>
+            </GlassButton>
           </header>
 
           <div className="mt-10 md:mt-12">
-            <ul>
+            <ul className="space-y-3">
               {recentPosts.map((post) => (
                 <PostRow key={post.slug} post={post} locale={locale} heading="h3" />
               ))}
@@ -142,21 +116,18 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       {/* ── Closing note ─────────────────────────────────────── */}
       <section className="container-page py-10 md:py-14">
-        <div className="rounded-[12px] bg-secondary/70 px-6 py-12 md:px-12 md:py-16">
+        <GlassCard className="px-6 py-12 md:px-12 md:py-16">
           <div className="max-w-[38ch]">
             <p className="label-mono">{messages.collaboration}</p>
             <h2 className="mt-3 text-headline font-medium">{site.available}</h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               {site.collaboration}
             </p>
-            <Button asChild size="lg" className="mt-7">
-              <a href={`mailto:${site.email}`}>
-                {messages.sayHello}
-                <ArrowRight aria-hidden />
-              </a>
-            </Button>
+            <GlassButton asChild size="lg" material="tinted" className="mt-7 bg-primary text-primary-foreground" icon={<ArrowRight aria-hidden />} iconPosition="end">
+              <a href={`mailto:${site.email}`}>{messages.sayHello}</a>
+            </GlassButton>
           </div>
-        </div>
+        </GlassCard>
       </section>
     </>
   );

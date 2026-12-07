@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { getContent } from "@/data/content";
 import { defaultLocale } from "@/lib/locale";
 
@@ -14,12 +14,12 @@ export function NotFoundView() {
         {messages.notFoundDescription}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild size="lg">
+        <GlassButton asChild size="lg" material="tinted" className="bg-primary text-primary-foreground">
           <Link href="/">{messages.backHome}</Link>
-        </Button>
-        <Button asChild variant="outline" size="lg">
+        </GlassButton>
+        <GlassButton asChild size="lg">
           <Link href="/projects/">{messages.viewProjects}</Link>
-        </Button>
+        </GlassButton>
       </div>
     </div>
   );
