@@ -1,0 +1,26 @@
+# Next.js dependencies and generated files
+/app/node_modules/
+/app/.next/
+/app/out/
+/app/next-env.d.ts
+/app/*.tsbuildinfo
+
+# Local build and investigation records
+/.codegraph/
+/capture/
+/inbox/
+/investigation.cany/
+/reference/
+/build-activity.log
+/build-notes.md
+/craft.json
+/feed.json
+/transcript.json
+/usage.json
+/app/x\[1\])
+
+# One-off development scripts
+/app/scripts/check-icons.mjs
+/app/scripts/fix-imports.mjs
+/app/scripts/list-fonts.mjs
+/app/scripts/measure.mjs
